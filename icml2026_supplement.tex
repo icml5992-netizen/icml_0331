@@ -1,0 +1,440 @@
+\documentclass{article}
+
+% Use the official ICML 2026 style file from the ICML template bundle.
+% For blind submission, keep the line below as-is.
+\usepackage{icml2026}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage[table]{xcolor}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\icmltitlerunning{Supplementary Material for Anonymous Submission}
+
+\hypersetup{
+  pdftitle={Supplementary Material for Anonymous Submission},
+  pdfauthor={},
+  pdfcreator={},
+  pdfproducer={}
+}
+
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{5pt}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Supplementary Material for Anonymous Submission}
+
+% The style file hides author information in the blind submission.
+% We still use placeholders here to avoid leaking identity in exported metadata.
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Authors}{anonymous@anonymous.invalid}
+\icmlkeywords{Machine Learning, ICML, Supplementary Material}
+
+\vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+This supplementary manuscript provides additional experimental results and hyperparameter details for the anonymous ICML submission. We report baseline comparisons across domains and tasks, together with an ablation study over the parameter $\alpha$. All results are reported as mean $\pm$ SEM unless otherwise noted.
+\end{abstract}
+
+\section{Baseline Experiments}
+
+\subsection{Experiment Results}
+
+\subsubsection{\texttt{init\_critic} Comparison Across Domains with 5 Seeds}
+Table~\ref{tab:baseline_initcritic_domain} summarizes the domain-level performance of each baseline agent under different \texttt{init\_critic} settings. All values are reported as mean $\pm$ SEM over 5 random seeds.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Domain-level comparison across baseline methods. All values are reported as mean $\pm$ SEM.}
+\label{tab:baseline_initcritic_domain}
+\begin{tabular}{llccc}
+\toprule
+Setting & Domain & BECL & CeSD & CIC \\
+\midrule
+\multirow{3}{*}{\texttt{init\_critic = false}}
+& jaco      & 56.58 $\pm$ 11.00  & 72.86 $\pm$ 14.46  & 157.11 $\pm$ 10.91 \\
+& quadruped & 221.45 $\pm$ 33.75 & 381.95 $\pm$ 46.14 & 554.99 $\pm$ 47.07 \\
+& walker    & 658.87 $\pm$ 53.21 & 556.44 $\pm$ 64.18 & 647.68 $\pm$ 55.00 \\
+\midrule
+\multirow{3}{*}{\texttt{init\_critic = true}}
+& jaco      & 127.90 $\pm$ 7.44  & 116.89 $\pm$ 6.52  & 137.87 $\pm$ 5.90 \\
+& quadruped & 564.86 $\pm$ 44.43 & 512.92 $\pm$ 68.26 & 701.90 $\pm$ 36.17 \\
+& walker    & 717.19 $\pm$ 52.10 & 648.90 $\pm$ 53.65 & 715.43 $\pm$ 47.41 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Task-Level Comparison Across Domains with 5 Seeds}
+We further report task-level results for each domain. Each task is evaluated with 5 random seeds, and the domain mean is computed over all 20 runs (4 tasks $\times$ 5 seeds). All values are reported as mean $\pm$ SEM.
+
+\paragraph{\texttt{init\_critic = false}}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Task-level results on the Jaco domain (\texttt{init\_critic = false}). All values are reported as mean $\pm$ SEM.}
+\label{tab:jaco_task_results_false}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Task & BECL & CeSD & CIC \\
+\midrule
+\texttt{jaco\_reach\_bottom\_left}  & 52.80 $\pm$ 16.64 & 38.11 $\pm$ 19.54 & 163.81 $\pm$ 11.19 \\
+\texttt{jaco\_reach\_bottom\_right} & 73.35 $\pm$ 23.01 & 116.43 $\pm$ 30.98 & 137.90 $\pm$ 23.02 \\
+\texttt{jaco\_reach\_top\_left}     & 56.66 $\pm$ 17.81 & 94.86 $\pm$ 22.36 & 146.57 $\pm$ 29.96 \\
+\texttt{jaco\_reach\_top\_right}    & 43.52 $\pm$ 26.82 & 42.03 $\pm$ 24.42 & 180.18 $\pm$ 11.89 \\
+\midrule
+Domain Mean & 56.58 $\pm$ 11.00 & 72.86 $\pm$ 14.46 & 157.11 $\pm$ 10.91 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Task-level results on the Quadruped domain (\texttt{init\_critic = false}). All values are reported as mean $\pm$ SEM.}
+\label{tab:quadruped_task_results_false}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Task & BECL & CeSD & CIC \\
+\midrule
+\texttt{quadruped\_stand} & 308.51 $\pm$ 81.59 & 496.76 $\pm$ 116.31 & 780.12 $\pm$ 81.10 \\
+\texttt{quadruped\_run}   & 166.72 $\pm$ 48.35 & 291.17 $\pm$ 76.90  & 450.36 $\pm$ 8.46 \\
+\texttt{quadruped\_walk}  & 197.34 $\pm$ 56.89 & 284.04 $\pm$ 54.58  & 530.13 $\pm$ 85.69 \\
+\texttt{quadruped\_jump}  & 213.23 $\pm$ 61.25 & 455.83 $\pm$ 65.93  & 459.35 $\pm$ 84.68 \\
+\midrule
+Domain Mean & 221.45 $\pm$ 33.75 & 381.95 $\pm$ 46.14 & 554.99 $\pm$ 47.07 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Task-level results on the Walker domain (\texttt{init\_critic = false}). All values are reported as mean $\pm$ SEM.}
+\label{tab:walker_task_results_false}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Task & BECL & CeSD & CIC \\
+\midrule
+\texttt{walker\_stand} & 936.54 $\pm$ 5.64  & 872.42 $\pm$ 37.78 & 918.87 $\pm$ 14.81 \\
+\texttt{walker\_walk}  & 815.04 $\pm$ 55.26 & 732.98 $\pm$ 68.00 & 819.73 $\pm$ 44.67 \\
+\texttt{walker\_run}   & 366.50 $\pm$ 20.70 & 167.79 $\pm$ 25.43 & 335.20 $\pm$ 42.25 \\
+\texttt{walker\_flip}  & 517.40 $\pm$ 19.77 & 452.57 $\pm$ 25.26 & 516.93 $\pm$ 28.64 \\
+\midrule
+Domain Mean & 658.87 $\pm$ 53.21 & 556.44 $\pm$ 64.18 & 647.68 $\pm$ 55.00 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\paragraph{\texttt{init\_critic = true}}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Task-level results on the Jaco domain (\texttt{init\_critic = true}). All values are reported as mean $\pm$ SEM.}
+\label{tab:jaco_task_results_true}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Task & BECL & CeSD & CIC \\
+\midrule
+\texttt{jaco\_reach\_bottom\_left}  & 130.77 $\pm$ 13.83 & 111.19 $\pm$ 11.22 & 127.80 $\pm$ 6.71 \\
+\texttt{jaco\_reach\_bottom\_right} & 145.90 $\pm$ 9.05  & 104.58 $\pm$ 13.54 & 139.60 $\pm$ 17.25 \\
+\texttt{jaco\_reach\_top\_left}     & 122.12 $\pm$ 18.15 & 122.46 $\pm$ 12.18 & 154.58 $\pm$ 6.40 \\
+\texttt{jaco\_reach\_top\_right}    & 112.81 $\pm$ 12.86 & 129.34 $\pm$ 12.15 & 129.51 $\pm$ 9.07 \\
+\midrule
+Domain Mean & 127.90 $\pm$ 7.44 & 116.89 $\pm$ 6.52 & 137.87 $\pm$ 5.90 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Task-level results on the Quadruped domain (\texttt{init\_critic = true}). All values are reported as mean $\pm$ SEM.}
+\label{tab:quadruped_task_results_true}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Task & BECL & CeSD & CIC \\
+\midrule
+\texttt{quadruped\_stand} & 701.30 $\pm$ 60.87 & 562.93 $\pm$ 127.31 & 843.57 $\pm$ 23.09 \\
+\texttt{quadruped\_run}   & 371.63 $\pm$ 48.96 & 382.34 $\pm$ 62.60  & 480.89 $\pm$ 50.58 \\
+\texttt{quadruped\_walk}  & 641.02 $\pm$ 71.45 & 460.43 $\pm$ 168.37 & 809.22 $\pm$ 22.06 \\
+\texttt{quadruped\_jump}  & 545.48 $\pm$ 89.18 & 646.00 $\pm$ 134.46 & 673.91 $\pm$ 33.36 \\
+\midrule
+Domain Mean & 564.86 $\pm$ 44.43 & 512.92 $\pm$ 68.26 & 701.90 $\pm$ 36.17 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Task-level results on the Walker domain (\texttt{init\_critic = true}). All values are reported as mean $\pm$ SEM.}
+\label{tab:walker_task_results_true}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Task & BECL & CeSD & CIC \\
+\midrule
+\texttt{walker\_stand} & 941.19 $\pm$ 11.08 & 955.86 $\pm$ 5.11  & 952.11 $\pm$ 3.45 \\
+\texttt{walker\_walk}  & 922.28 $\pm$ 11.09 & 757.73 $\pm$ 35.58 & 866.35 $\pm$ 54.92 \\
+\texttt{walker\_run}   & 401.65 $\pm$ 43.08 & 355.41 $\pm$ 48.90 & 477.49 $\pm$ 29.42 \\
+\texttt{walker\_flip}  & 603.64 $\pm$ 19.65 & 526.61 $\pm$ 30.73 & 565.77 $\pm$ 22.54 \\
+\midrule
+Domain Mean & 717.19 $\pm$ 52.10 & 648.90 $\pm$ 53.65 & 715.43 $\pm$ 47.41 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Baseline Hyperparameters}
+For readability, runtime-dependent placeholders such as \texttt{obs\_type}, \texttt{obs\_shape}, \texttt{action\_shape}, \texttt{device}, \texttt{use\_tb}, and \texttt{use\_wandb} are omitted below.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Hyperparameters for CIC.}
+\label{tab:cic_hparams}
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+\texttt{lr} & \texttt{1e-4} \\
+\texttt{critic\_target\_tau} & \texttt{0.01} \\
+\texttt{update\_every\_steps} & \texttt{2} \\
+\texttt{num\_expl\_steps} & \texttt{2000} \\
+\texttt{hidden\_dim} & \texttt{1024} \\
+\texttt{feature\_dim} & \texttt{1024} \\
+\texttt{stddev\_schedule} & \texttt{0.2} \\
+\texttt{stddev\_clip} & \texttt{0.3} \\
+\texttt{skill\_dim} & \texttt{64} \\
+\texttt{scale} & \texttt{1.0} \\
+\texttt{update\_skill\_every\_step} & \texttt{50} \\
+\texttt{nstep} & \texttt{3} \\
+\texttt{batch\_size} & \texttt{1024} \\
+\texttt{project\_skill} & \texttt{true} \\
+\texttt{init\_critic} & \texttt{true} \\
+\texttt{rew\_type} & \texttt{og} \\
+\texttt{update\_rep} & \texttt{true} \\
+\texttt{temp} & \texttt{0.5} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Hyperparameters for BECL.}
+\label{tab:becl_hparams}
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+\texttt{lr} & \texttt{1e-4} \\
+\texttt{critic\_target\_tau} & \texttt{0.01} \\
+\texttt{update\_every\_steps} & \texttt{2} \\
+\texttt{hidden\_dim} & \texttt{1024} \\
+\texttt{feature\_dim} & \texttt{50} \\
+\texttt{stddev\_schedule} & \texttt{0.2} \\
+\texttt{stddev\_clip} & \texttt{0.3} \\
+\texttt{skill\_dim} & \texttt{16} \\
+\texttt{update\_skill\_every\_step} & \texttt{50} \\
+\texttt{nstep} & \texttt{3} \\
+\texttt{batch\_size} & \texttt{1024} \\
+\texttt{init\_critic} & \texttt{true} \\
+\texttt{contrastive\_update\_rate} & \texttt{3} \\
+\texttt{temperature} & \texttt{0.5} \\
+\texttt{skill} & \texttt{-1} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Hyperparameters for CeSD.}
+\label{tab:cesd_hparams}
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+\texttt{ensemble\_size} & \texttt{16} \\
+\texttt{lr} & \texttt{1e-4} \\
+\texttt{critic\_target\_tau} & \texttt{0.01} \\
+\texttt{update\_every\_steps} & \texttt{2} \\
+\texttt{num\_expl\_steps} & \texttt{2000} \\
+\texttt{hidden\_dim} & \texttt{1024} \\
+\texttt{feature\_dim} & \texttt{1024} \\
+\texttt{stddev\_schedule} & \texttt{0.2} \\
+\texttt{stddev\_clip} & \texttt{0.3} \\
+\texttt{scale} & \texttt{1.0} \\
+\texttt{update\_skill\_every\_step} & \texttt{50} \\
+\texttt{nstep} & \texttt{3} \\
+\texttt{batch\_size} & \texttt{1024} \\
+\texttt{project\_skill} & \texttt{true} \\
+\texttt{init\_critic} & \texttt{true} \\
+\texttt{rew\_type} & \texttt{og} \\
+\texttt{update\_rep} & \texttt{true} \\
+\texttt{temp} & \texttt{0.5} \\
+\texttt{update\_encoder} & \texttt{False} \\
+\texttt{proto\_T} & \texttt{0.1} \\
+\texttt{proto\_num\_iters} & \texttt{\{walker: 6, quadruped: 5, jaco: 4\}} \\
+\texttt{constrain\_factor} & \texttt{\{walker: 1.0, quadruped: 1.0, jaco: 0.1\}} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Alpha Ablation Study}
+
+\subsection{Results}
+All alpha ablation experiments in this section are conducted with \texttt{init\_critic = false}. All values are reported as mean $\pm$ SEM over 5 random seeds.
+
+\subsubsection{Domain-Level Comparison Across Different $\alpha$ Values}
+Table~\ref{tab:alpha_domain_results} summarizes the domain-level performance under different $\alpha$ values.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Domain-level alpha ablation results with \texttt{init\_critic = false}. All values are reported as mean $\pm$ SEM.}
+\label{tab:alpha_domain_results}
+\begin{tabular}{lccccc}
+\toprule
+Domain & $\alpha = 0.001$ & $\alpha = 0.01$ & $\alpha = 0.1$ & $\alpha = 1$ & $\alpha = 10$ \\
+\midrule
+jaco      & 133.9 $\pm$ 13.0 & 151.7 $\pm$ 8.0  & 146.0 $\pm$ 10.0 & 144.6 $\pm$ 9.4  & 147.6 $\pm$ 9.2 \\
+quadruped & 239.4 $\pm$ 32.6 & 238.0 $\pm$ 38.0 & 227.0 $\pm$ 29.3 & 247.8 $\pm$ 33.4 & 234.4 $\pm$ 31.6 \\
+walker    & 641.3 $\pm$ 53.3 & 645.3 $\pm$ 60.6 & 630.7 $\pm$ 57.6 & 650.1 $\pm$ 55.0 & 634.9 $\pm$ 46.5 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsubsection{Task-Level Comparison Across Domains}
+We further report task-level results for each domain. Each task is evaluated with 5 random seeds unless otherwise noted. All values are reported as mean $\pm$ SEM.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Task-level alpha ablation results on the Jaco domain with \texttt{init\_critic = false}. All values are reported as mean $\pm$ SEM.}
+\label{tab:alpha_jaco_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Task & $\alpha = 0.001$ & $\alpha = 0.01$ & $\alpha = 0.1$ & $\alpha = 1$ & $\alpha = 10$ \\
+\midrule
+\texttt{jaco\_reach\_bottom\_left}  & 121.38 $\pm$ 27.21 & 153.61 $\pm$ 15.01 & 129.57 $\pm$ 13.82 & 144.80 $\pm$ 20.78 & 139.29 $\pm$ 25.56 \\
+\texttt{jaco\_reach\_bottom\_right} & 131.08 $\pm$ 28.01 & 163.05 $\pm$ 10.41 & 152.33 $\pm$ 16.91 & 144.38 $\pm$ 12.11 & 138.19 $\pm$ 8.55 \\
+\texttt{jaco\_reach\_top\_left}     & 138.15 $\pm$ 32.08 & 131.45 $\pm$ 23.36 & 146.28 $\pm$ 30.02 & 122.81 $\pm$ 24.64 & 155.12 $\pm$ 19.55 \\
+\texttt{jaco\_reach\_top\_right}    & 145.15 $\pm$ 9.19  & 158.68 $\pm$ 5.36  & 155.75 $\pm$ 11.61 & 166.41 $\pm$ 7.00  & 157.90 $\pm$ 13.01 \\
+\midrule
+Domain Mean & 133.94 $\pm$ 12.99 & 151.70 $\pm$ 8.01 & 145.98 $\pm$ 9.98 & 144.60 $\pm$ 9.44 & 147.63 $\pm$ 9.16 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Task-level alpha ablation results on the Quadruped domain with \texttt{init\_critic = false}. All values are reported as mean $\pm$ SEM.}
+\label{tab:alpha_quadruped_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Task & $\alpha = 0.001$ & $\alpha = 0.01$ & $\alpha = 0.1$ & $\alpha = 1$ & $\alpha = 10$ \\
+\midrule
+\texttt{quadruped\_stand} & 307.04 $\pm$ 40.35 & 339.15 $\pm$ 69.39 & 373.33 $\pm$ 53.49 & 427.12 $\pm$ 70.36 & 420.00 $\pm$ 45.18 \\
+\texttt{quadruped\_run}   & 162.24 $\pm$ 28.10 & 97.58 $\pm$ 28.09  & 135.02 $\pm$ 12.85 & 195.66 $\pm$ 35.36 & 138.06 $\pm$ 30.90 \\
+\texttt{quadruped\_walk}  & 182.12 $\pm$ 24.94 & 267.76 $\pm$ 85.73 & 184.64 $\pm$ 48.49 & 141.80 $\pm$ 24.91 & 155.52 $\pm$ 46.26 \\
+\texttt{quadruped\_jump}  & 306.38 $\pm$ 101.56 & 247.67 $\pm$ 62.70 & 206.48 $\pm$ 38.73 & 226.71 $\pm$ 41.68 & 223.86 $\pm$ 29.54 \\
+\midrule
+Domain Mean & 239.44 $\pm$ 32.61 & 238.04 $\pm$ 37.97 & 226.99 $\pm$ 29.28 & 247.82 $\pm$ 33.42 & 234.36 $\pm$ 31.64 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\noindent\textit{Note: For $\alpha = 0.1$ in the Quadruped domain, \texttt{quadruped\_walk} was evaluated with 4 seeds, resulting in 19 total runs for the domain mean.}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Task-level alpha ablation results on the Walker domain with \texttt{init\_critic = false}. All values are reported as mean $\pm$ SEM.}
+\label{tab:alpha_walker_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Task & $\alpha = 0.001$ & $\alpha = 0.01$ & $\alpha = 0.1$ & $\alpha = 1$ & $\alpha = 10$ \\
+\midrule
+\texttt{walker\_stand} & 951.35 $\pm$ 2.83  & 926.90 $\pm$ 19.04 & 865.16 $\pm$ 63.91 & 890.10 $\pm$ 29.02 & 786.22 $\pm$ 62.41 \\
+\texttt{walker\_walk}  & 733.56 $\pm$ 64.95 & 859.31 $\pm$ 28.33 & 788.09 $\pm$ 93.82 & 828.36 $\pm$ 43.44 & 814.00 $\pm$ 39.35 \\
+\texttt{walker\_run}   & 351.26 $\pm$ 22.28 & 274.98 $\pm$ 34.99 & 303.74 $\pm$ 36.27 & 316.23 $\pm$ 50.02 & 357.23 $\pm$ 40.04 \\
+\texttt{walker\_flip}  & 529.19 $\pm$ 19.49 & 519.95 $\pm$ 27.44 & 565.66 $\pm$ 25.08 & 565.70 $\pm$ 39.41 & 581.99 $\pm$ 23.10 \\
+\midrule
+Domain Mean & 641.34 $\pm$ 53.25 & 645.29 $\pm$ 60.59 & 630.66 $\pm$ 57.56 & 650.10 $\pm$ 54.99 & 634.86 $\pm$ 46.47 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Detailed Hyperparameters}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Hyperparameters for the alpha ablation study (MIMDICE).}
+\label{tab:mimdice_hparams}
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+\texttt{lr} & \texttt{1e-4} \\
+\texttt{critic\_target\_tau} & \texttt{0.01} \\
+\texttt{update\_every\_steps} & \texttt{2} \\
+\texttt{batch\_size} & \texttt{1024} \\
+\texttt{stddev\_schedule} & \texttt{0.2} \\
+\texttt{stddev\_clip} & \texttt{0.3} \\
+\texttt{update\_task\_every\_step} & \texttt{50} \\
+\texttt{hidden\_dim} & \texttt{1024} \\
+\texttt{feature\_dim} & \texttt{50} \\
+\texttt{sf\_dim} & \texttt{64} \\
+\texttt{gamma} & \texttt{0.99} \\
+\texttt{alpha} & \texttt{0.001, 0.01, 0.1, 1, 10} \\
+\texttt{d\_hidden} & \texttt{1024} \\
+\texttt{num\_d\_layer} & \texttt{1} \\
+\texttt{d\_s\_z\_lr} & \texttt{0.4} \\
+\texttt{phi\_lr} & \texttt{0.3} \\
+\texttt{nstep} & \texttt{3} \\
+\texttt{init\_critic} & \texttt{false} \\
+\texttt{lstsq\_batch\_size} & \texttt{4096} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
